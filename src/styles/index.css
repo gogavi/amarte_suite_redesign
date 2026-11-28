@@ -108,3 +108,37 @@
 .glass-panel form.space-y-4 select {
   border-color: #E6007E !important;
 }
+
+/* Móvil: el panel cabe en el viewport y el título queda al inicio del scroll.
+   align-items:center en un flex más alto que la pantalla empuja el encabezado
+   por encima del scrollport (scrollTop 0 y el h2 en negativo). Escritorio no entra aquí. */
+@media (max-width: 767px) {
+  .amarte-reserva-overlay {
+    align-items: flex-start;
+    overflow: hidden;
+    /* El nav sticky (z-nav) queda debajo, pero el velo al 90 % lo dejaba ver.
+       Opaco, el encabezado del panel no se mezcla con ese header. */
+    background-color: #0D0D11;
+    height: 100vh;
+    height: 100svh;
+    height: 100dvh;
+    max-height: 100vh;
+    max-height: 100svh;
+    max-height: 100dvh;
+    padding-top: max(1rem, env(safe-area-inset-top, 0px));
+    padding-right: max(1rem, env(safe-area-inset-right, 0px));
+    padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+    padding-left: max(1rem, env(safe-area-inset-left, 0px));
+  }
+
+  .amarte-reserva-panel {
+    min-height: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    max-height: calc(100vh - max(1rem, env(safe-area-inset-top, 0px)) - max(1rem, env(safe-area-inset-bottom, 0px)));
+    max-height: calc(100svh - max(1rem, env(safe-area-inset-top, 0px)) - max(1rem, env(safe-area-inset-bottom, 0px)));
+    max-height: calc(100dvh - max(1rem, env(safe-area-inset-top, 0px)) - max(1rem, env(safe-area-inset-bottom, 0px)));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}

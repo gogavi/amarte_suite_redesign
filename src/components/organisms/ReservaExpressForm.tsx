@@ -20,6 +20,7 @@ import {
   type SuiteChoiceAvailability,
 } from '../../services/planAvailability';
 import { eligiblePlanSuites } from '../../lib/planSuites';
+import { reservaSlotStatusCopy } from './reservaSlotStatusClass';
 import { quoteStay } from '../../lib/reservationPricing';
 import {
   trackAddPaymentInfo,
@@ -225,6 +226,13 @@ export default function ReservaExpressForm({ onClose, plan = null }: ReservaExpr
     [availablePacks, formData.packId]
   );
 
+  const slotStatus = plan && formData.date && selectedSuite
+    ? reservaSlotStatusCopy({
+        checking: slotChecking,
+        conflict: slotAvailability?.conflict,
+        checked: slotAvailability?.checked,
+      })
+    : null;
   const canShowPrice = Boolean(selectedSuite && selectedPack && formData.date);
   const price = canShowPrice && selectedPack ? getPackPrice(selectedPack, formData.date) : 0;
   const stayQuote = price > 0 ? quoteStay(price) : null;
@@ -644,7 +652,7 @@ export default function ReservaExpressForm({ onClose, plan = null }: ReservaExpr
 
   return (
     <div
-      className="fixed inset-0 bg-bg-dark/90 flex items-center justify-center p-4 z-modal overflow-y-auto"
+      className="amarte-reserva-overlay fixed inset-0 bg-bg-dark/90 flex items-center justify-center p-4 z-modal overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-label="Formulario de pre-reserva"
@@ -657,7 +665,7 @@ export default function ReservaExpressForm({ onClose, plan = null }: ReservaExpr
         disabled={isSubmitting}
       />
 
-      <div className="glass-panel w-full max-w-xl rounded-brand border border-white/10 bg-[#17171E] p-6 md:p-8 relative shadow-2xl my-8 z-10">
+      <div className="amarte-reserva-panel glass-panel w-full max-w-xl rounded-brand border border-white/10 bg-[#17171E] p-6 md:p-8 relative shadow-2xl my-8 z-10">
         <button
           type="button"
           onClick={requestClose}
@@ -927,15 +935,9 @@ export default function ReservaExpressForm({ onClose, plan = null }: ReservaExpr
                 : 'Elige suite, pack de tiempo y fecha para calcular el valor.'}
             </p>
           )}
-          {plan && formData.date && selectedSuite && (
-            <p className="font-body text-caption text-gris-medio" role="status">
-              {slotChecking
-                ? 'Revisando si la suite está libre en ese horario…'
-                : slotAvailability?.conflict
-                  ? 'Esa suite se cruza con otra reserva. Elige otra suite u otra hora.'
-                  : slotAvailability?.checked
-                    ? 'La suite está libre en ese horario, con la hora de aseo.'
-                    : 'Todavía no podemos verificar el cruce de horarios desde aquí. El equipo confirma la suite.'}
+          {slotStatus && (
+            <p className={`font-body text-caption ${slotStatus.className}`} role="status">
+              {slotStatus.text}
             </p>
           )}
 
