@@ -7,6 +7,7 @@
 - Catálogo de tarifas desde `room_rates`.
 - Nav híbrida scroll-spy; modales de video portaleados.
 - Docs de agente: `.cursor/rules/`, `docs/`, `AGENTS.md`.
+- **2026-12-10:** SEO de migración desde WordPress (redirecciones permanentes, `sitemap.xml`, `robots.txt`, Open Graph y JSON-LD; ver `11_SEO_ContentStrategy.md` §3). Se quitó la etiqueta de aire acondicionado (A/C) de las tarjetas de suites: el hotel no tiene A/C (`aire_acondicionado` ya no se marca en `ratesService.ts`).
 
 ## Próximos pasos sugeridos
 

@@ -44,6 +44,27 @@ Los AmarTips son el principal motor de tráfico orgánico recurrente y autoridad
 ---
 
 ## 3. Plan de Migración SEO (Redirecciones 301)
+
+> **Implementado el 2026-12-10** (`vercel.json`, Vercel responde **308**, equivalente permanente a 301). La tabla de abajo era el plan original; lo que rige es esto:
+>
+> | URL vieja (WordPress) | Destino |
+> |---|---|
+> | `/habitacion/*` con diamante, gótica, árabe o queen | `https://tematica.amartesuite.com/` |
+> | `/habitacion/*` con gold, rubí, zafiro, deluxe o sauna | `https://deluxe.amartesuite.com/` |
+> | `/habitacion/*` con gamer | `https://suitegamer.amartesuite.com/` |
+> | `/habitacion/*` con jacuzzi | `https://suitejacuzzi.amartesuite.com/` |
+> | Otras `/habitacion/*`, `/formulario-*`, `/reserva*`, `/reserva-express` | `https://reservas.amartesuite.com/` |
+> | `/habitaciones`, `/suites`, `/nuestras-suites` | `/#suites-section` |
+> | `/plan-*`, `/planes*` | `/#planes` |
+> | `/contacto`, `/contactenos`, `/contactanos`, `/ubicacion` | `/#contacto` |
+> | `/experiencias`, `/nosotros`, `/quienes-somos` | `/#experiencias` |
+> | `/tienda`, `/carrito`, `/producto*`, `/categoria-producto*`, `/checkout`… | `https://hotelamartesuite.store/` |
+> | `/amartips-blog`, `/blog`, `/category`, `/tag`, `/author`, `/feed` | `/` |
+> | `/sitemap_index.xml`, `/wp-sitemap.xml` y demás sitemaps de WordPress | `/sitemap.xml` |
+>
+> Vercel no agrega la barra final opcional: cada patrón debe aceptarla (`/?` o `(?:/.*)?`). Lo cubre `tests/seo.test.ts`.
+> También: `public/robots.txt` (bloquea `/gracias`, declara el sitemap), `public/sitemap.xml`, `public/og.jpg` y meta + JSON-LD en `index.html`. En Search Console se retiraron los sitemaps viejos y se envió el nuevo (2026-12-10).
+
 Dado que reemplazamos una web WordPress activa, se debe mapear y configurar el archivo de redireccionamientos en el servidor (o en el archivo de rutas de Next.js/Supabase Edge Functions) para evitar pérdida de autoridad:
 
 | URL Legacy (WordPress) | Nueva URL (Web Experience 2026) | Tipo |
