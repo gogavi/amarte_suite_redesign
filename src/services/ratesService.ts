@@ -28,7 +28,6 @@ export interface Suite {
     jacuzzi: boolean;
     sauna: boolean;
     cama_movimiento: boolean;
-    aire_acondicionado: boolean;
   };
   rates: {
     weekday: SuiteRate;
@@ -56,7 +55,7 @@ export const suitesData: Suite[] = [
     slug: "suite-deluxe-diamante",
     category: "tematica",
     description: "Suite temática con jacuzzi.",
-    features: { jacuzzi: true, sauna: false, cama_movimiento: false, aire_acondicionado: true },
+    features: { jacuzzi: true, sauna: false, cama_movimiento: false },
     rates: {
       weekday: { "4h": 240000, "8h": 280000, "12h": 340000, day_hotelero: 420000 },
       weekend: { "4h": 300000, "8h": 350000, "12h": 420000, day_hotelero: 470000 }
@@ -71,7 +70,7 @@ export const suitesData: Suite[] = [
     slug: "suite-deluxe-gold",
     category: "deluxe",
     description: "Suite deluxe en tonos dorados, con sauna y jacuzzi.",
-    features: { jacuzzi: true, sauna: true, cama_movimiento: false, aire_acondicionado: true },
+    features: { jacuzzi: true, sauna: true, cama_movimiento: false },
     rates: {
       weekday: { "4h": 240000, "8h": 280000, "12h": 340000, day_hotelero: 420000 },
       weekend: { "4h": 300000, "8h": 350000, "12h": 420000, day_hotelero: 470000 }
@@ -86,7 +85,7 @@ export const suitesData: Suite[] = [
     slug: "suite-deluxe-rubi",
     category: "deluxe",
     description: "Suite deluxe en tonos carmesí, con sauna y jacuzzi.",
-    features: { jacuzzi: true, sauna: true, cama_movimiento: false, aire_acondicionado: true },
+    features: { jacuzzi: true, sauna: true, cama_movimiento: false },
     rates: {
       weekday: { "4h": 240000, "8h": 280000, "12h": 340000, day_hotelero: 420000 },
       weekend: { "4h": 300000, "8h": 350000, "12h": 420000, day_hotelero: 470000 }
@@ -101,7 +100,7 @@ export const suitesData: Suite[] = [
     slug: "suite-deluxe-zafiro",
     category: "deluxe",
     description: "Suite deluxe en tonos azules, con sauna y jacuzzi.",
-    features: { jacuzzi: true, sauna: true, cama_movimiento: false, aire_acondicionado: true },
+    features: { jacuzzi: true, sauna: true, cama_movimiento: false },
     rates: {
       weekday: { "4h": 240000, "8h": 280000, "12h": 340000, day_hotelero: 420000 },
       weekend: { "4h": 300000, "8h": 350000, "12h": 420000, day_hotelero: 470000 }
@@ -116,7 +115,7 @@ export const suitesData: Suite[] = [
     slug: "suite-gotica",
     category: "tematica",
     description: "Suite temática de estilo gótico, con sauna y jacuzzi.",
-    features: { jacuzzi: true, sauna: true, cama_movimiento: false, aire_acondicionado: false },
+    features: { jacuzzi: true, sauna: true, cama_movimiento: false },
     rates: {
       weekday: { "4h": 240000, "8h": 280000, "12h": 340000, day_hotelero: 420000 },
       weekend: { "4h": 300000, "8h": 350000, "12h": 420000, day_hotelero: 470000 }
@@ -131,7 +130,7 @@ export const suitesData: Suite[] = [
     slug: "suite-arabe",
     category: "tematica",
     description: "Suite temática de estilo árabe, con jacuzzi.",
-    features: { jacuzzi: true, sauna: false, cama_movimiento: false, aire_acondicionado: true },
+    features: { jacuzzi: true, sauna: false, cama_movimiento: false },
     rates: {
       weekday: { "4h": 240000, "8h": 280000, "12h": 340000, day_hotelero: 420000 },
       weekend: { "4h": 300000, "8h": 350000, "12h": 420000, day_hotelero: 470000 }
@@ -146,7 +145,7 @@ export const suitesData: Suite[] = [
     slug: "suite-harleyqueen",
     category: "tematica",
     description: "Suite temática de estilo pop, con jacuzzi.",
-    features: { jacuzzi: true, sauna: false, cama_movimiento: false, aire_acondicionado: true },
+    features: { jacuzzi: true, sauna: false, cama_movimiento: false },
     rates: {
       weekday: { "4h": 240000, "8h": 280000, "12h": 340000, day_hotelero: 420000 },
       weekend: { "4h": 300000, "8h": 350000, "12h": 420000, day_hotelero: 470000 }
@@ -161,7 +160,7 @@ export const suitesData: Suite[] = [
     slug: "suite-vip-jacuzzi",
     category: "especial",
     description: "Suite con jacuzzi.",
-    features: { jacuzzi: true, sauna: false, cama_movimiento: false, aire_acondicionado: false },
+    features: { jacuzzi: true, sauna: false, cama_movimiento: false },
     rates: {
       weekday: { "4h": 200000, "8h": 240000, "12h": 300000, day_hotelero: 380000 },
       weekend: { "4h": 240000, "8h": 290000, "12h": 360000, day_hotelero: 420000 }
@@ -176,7 +175,7 @@ export const suitesData: Suite[] = [
     slug: "suite-cabana",
     category: "especial",
     description: "Suite de estilo cabaña.",
-    features: { jacuzzi: false, sauna: false, cama_movimiento: false, aire_acondicionado: false },
+    features: { jacuzzi: false, sauna: false, cama_movimiento: false },
     rates: {
       weekday: { "4h": 120000, "8h": 160000, "12h": 190000, day_hotelero: 240000 },
       weekend: { "4h": 150000, "8h": 180000, "12h": 260000, day_hotelero: 320000 }
@@ -191,7 +190,7 @@ export const suitesData: Suite[] = [
     slug: "suite-amarte",
     category: "especial",
     description: "Suite sencilla, sin jacuzzi.",
-    features: { jacuzzi: false, sauna: false, cama_movimiento: false, aire_acondicionado: true },
+    features: { jacuzzi: false, sauna: false, cama_movimiento: false },
     rates: {
       weekday: { "4h": 90000, "8h": 120000, "12h": 160000, day_hotelero: 200000 },
       weekend: { "4h": 120000, "8h": 160000, "12h": 220000, day_hotelero: 260000 }
@@ -206,7 +205,7 @@ export const suitesData: Suite[] = [
     slug: "suite-movimiento",
     category: "especial",
     description: "Suite con cama en movimiento.",
-    features: { jacuzzi: false, sauna: false, cama_movimiento: true, aire_acondicionado: true },
+    features: { jacuzzi: false, sauna: false, cama_movimiento: true },
     rates: {
       weekday: { "4h": 120000, "8h": 160000, "12h": 190000, day_hotelero: 240000 },
       weekend: { "4h": 150000, "8h": 180000, "12h": 260000, day_hotelero: 320000 }

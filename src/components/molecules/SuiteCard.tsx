@@ -139,7 +139,6 @@ export default function SuiteCard({ suite, onSelect, isActiveDeckCard = false }:
             {suite.features.jacuzzi && <span className="bg-white/5 px-2 py-0.5 rounded-full border border-white/5">🛁 Jacuzzi</span>}
             {suite.features.sauna && <span className="bg-white/5 px-2 py-0.5 rounded-full border border-white/5">♨️ Sauna</span>}
             {suite.features.cama_movimiento && <span className="bg-white/5 px-2 py-0.5 rounded-full border border-white/5">🌪️ Cama de Movimiento</span>}
-            {suite.features.aire_acondicionado && <span className="bg-white/5 px-2 py-0.5 rounded-full border border-white/5">❄️ A/C</span>}
           </div>
 
           {/* Precios e Interacción de Conversión */}
