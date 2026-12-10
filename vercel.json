@@ -4,21 +4,19 @@
     { "source": "/habitacion/:slug(.*gold.*|.*rubi.*|.*zafiro.*|.*deluxe.*|.*sauna.*)", "destination": "https://deluxe.amartesuite.com/", "permanent": true },
     { "source": "/habitacion/:slug(.*gamer.*)", "destination": "https://suitegamer.amartesuite.com/", "permanent": true },
     { "source": "/habitacion/:slug(.*jacuzzi.*)", "destination": "https://suitejacuzzi.amartesuite.com/", "permanent": true },
-    { "source": "/habitacion/:slug*", "destination": "https://reservas.amartesuite.com/", "permanent": true },
-    { "source": "/:path(habitaciones|suites|nuestras-suites)", "destination": "/#suites-section", "permanent": true },
+    { "source": "/:path(habitacion(?:/.*)?)", "destination": "https://reservas.amartesuite.com/", "permanent": true },
+    { "source": "/:path((?:habitaciones|suites|nuestras-suites)/?)", "destination": "/#suites-section", "permanent": true },
 
-    { "source": "/:path(formulario[_-].*|reservas?|reserva[_-].*|reserva-express)", "destination": "https://reservas.amartesuite.com/", "permanent": true },
-    { "source": "/:path(plan[_-].*|planes|planes-.*)", "destination": "/#planes", "permanent": true },
-    { "source": "/:path(contacto|contactenos|contactanos|ubicacion)", "destination": "/#contacto", "permanent": true },
-    { "source": "/:path(experiencias|nosotros|quienes-somos)", "destination": "/#experiencias", "permanent": true },
+    { "source": "/:path((?:formulario[_-].*|reservas?|reserva[_-].*|reserva-express)/?)", "destination": "https://reservas.amartesuite.com/", "permanent": true },
+    { "source": "/:path((?:plan[_-].*|planes|planes-.*)/?)", "destination": "/#planes", "permanent": true },
+    { "source": "/:path((?:contacto|contactenos|contactanos|ubicacion)/?)", "destination": "/#contacto", "permanent": true },
+    { "source": "/:path((?:experiencias|nosotros|quienes-somos)/?)", "destination": "/#experiencias", "permanent": true },
 
-    { "source": "/:path(tienda|carrito|finalizar-compra|mi-cuenta|checkout|cart|shop)", "destination": "https://hotelamartesuite.store/", "permanent": true },
-    { "source": "/:path(producto|categoria-producto|etiqueta-producto)/:rest*", "destination": "https://hotelamartesuite.store/", "permanent": true },
+    { "source": "/:path((?:tienda|carrito|finalizar-compra|mi-cuenta|checkout|cart|shop)(?:/.*)?)", "destination": "https://hotelamartesuite.store/", "permanent": true },
+    { "source": "/:path((?:producto|categoria-producto|etiqueta-producto)(?:/.*)?)", "destination": "https://hotelamartesuite.store/", "permanent": true },
 
-    { "source": "/:path(amartips-blog|amartips|blog)/:rest*", "destination": "/", "permanent": true },
-    { "source": "/:path(category|tag|author)/:rest*", "destination": "/", "permanent": true },
-    { "source": "/:path(sitemap_index\\.xml|wp-sitemap\\.xml|page-sitemap\\.xml|post-sitemap\\.xml|product-sitemap\\.xml)", "destination": "/sitemap.xml", "permanent": true },
-    { "source": "/feed/:rest*", "destination": "/", "permanent": true }
+    { "source": "/:path((?:amartips-blog|amartips|blog|category|tag|author|feed)(?:/.*)?)", "destination": "/", "permanent": true },
+    { "source": "/:path((?:sitemap_index|wp-sitemap|page-sitemap|post-sitemap|product-sitemap)\\.xml)", "destination": "/sitemap.xml", "permanent": true }
   ],
   "rewrites": [
     { "source": "/gracias", "destination": "/index.html" },
